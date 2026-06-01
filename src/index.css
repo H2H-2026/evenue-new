@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 256 40% 99%;
+    --foreground: 256 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 256 40% 12%;
+    --primary: 256 78% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 256 30% 96%;
+    --secondary-foreground: 256 40% 20%;
+    --muted: 240 20% 96%;
+    --muted-foreground: 240 8% 46%;
+    --accent: 256 40% 95%;
+    --accent-foreground: 256 40% 22%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 18% 90%;
+    --input: 240 18% 90%;
+    --ring: 256 78% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 256 30% 9%;
+    --foreground: 0 0% 98%;
+    --card: 256 28% 13%;
+    --card-foreground: 0 0% 98%;
+    --primary: 258 90% 68%;
+    --primary-foreground: 256 60% 12%;
+    --secondary: 256 25% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 256 22% 20%;
+    --muted-foreground: 250 12% 68%;
+    --accent: 256 28% 24%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 256 20% 26%;
+    --input: 256 20% 26%;
+    --ring: 258 90% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* بطاقة زجاجية (glassmorphism) */
+  .glass {
+    @apply border border-black/[0.06] bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04];
+    box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-strong {
+    @apply border border-black/[0.08] bg-white/85 backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.07];
+    box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* When dark mode is active */
+  .dark .glass {
+    box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .dark .glass-strong {
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* نص بتدرّج العلامة */
+  .text-gradient {
+    @apply bg-gradient-to-br from-indigo-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent;
+  }
+
+  /* توهج العنصر */
+  .glow-ring {
+    box-shadow: 0 0 0 1px hsl(var(--border)), 0 10px 40px -10px hsl(258 90% 60% / 0.4);
+  }
+}
+
+@layer utilities {
+  /* خلفية aurora متحركة */
+  .aurora-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  .aurora-bg::before,
+  .aurora-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .aurora-bg::before {
+    width: 38rem;
+    height: 38rem;
+    top: -10rem;
+    inset-inline-start: -8rem;
+    background: radial-gradient(circle at center, #6366f1, transparent 65%);
+    animation: aurora 18s ease-in-out infinite;
+  }
+  .aurora-bg::after {
+    width: 34rem;
+    height: 34rem;
+    bottom: -12rem;
+    inset-inline-end: -6rem;
+    background: radial-gradient(circle at center, #9333ea, transparent 65%);
+    animation: aurora 22s ease-in-out infinite reverse;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .no-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  /* أنيميشن النبض والتوهج للأحداث الجارية */
+  @keyframes pulse-glow {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.3);
+      box-shadow: 0 0 10px 4px rgba(34, 197, 94, 0.4);
+      opacity: 1;
+    }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite ease-in-out;
+  }
+
+  /* أنيميشن خط مسح الليزر لقارئ QR */
+  @keyframes laser-scan {
+    0% {
+      top: 0%;
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0.3;
+    }
+  }
+  .animate-laser-scan {
+    animation: laser-scan 2.5s infinite ease-in-out;
+  }
+
+  /* تأثير تفاعلي فاخر للكروت */
+  .hover-glow-card {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .hover-glow-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6), 0 0 15px -3px rgba(139, 92, 246, 0.25);
+  }
+  /* تنسيقات الطباعة العامة للتطبيق */
+  @media print {
+    aside, header, .print\:hidden {
+      display: none !important;
+    }
+    main, .print\:block {
+      display: block !important;
+      padding: 0 !important;
+      background: none !important;
+      color: #000 !important;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .glass, .glass-strong, .bg-card, .border {
+      background: #fff !important;
+      border-color: #cbd5e1 !important;
+      color: #000 !important;
+      box-shadow: none !important;
+    }
+  }
+}
